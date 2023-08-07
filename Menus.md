@@ -20,7 +20,7 @@ private void createInMemoryGUI(AbstractMenuManager menuManager) {
                 .material(Material.DIAMOND) //set material
                 .lore(Arrays.asList(...)) //set lore (optional)
                 .enchantments(Map.of(Enchantment => Level)) //set enchants (optional)
-                .price(120) //set price, you can create thanks to shop in YAML (optional) 
+                .price(120) //set price, thanks to you can create shop in YAML (optional) 
                 .build()); //and build
 
         Menu inMemory2 = Menu.builder() //use Builder to create Menu
