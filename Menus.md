@@ -51,7 +51,7 @@ guis: #every gui file must have guis section
       22: #slot number
         material: RED_WOOL #material name
         displayname: '&cList is empty2' #item displayName
-        click_action: #click actiom
+        click_action: #click action
           type: 'GIVE_ITEMS' #name of action
           args: #args
             - ''
