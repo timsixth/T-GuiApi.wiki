@@ -9,7 +9,7 @@ public final class YourPlugin extends JavaPlugin {
         GUIApi guiApi = new GUIApi(this); //inits GUIApi 
 
         guiApi.getActionRegistration()
-           .register(new NoneClickAction(), new SendMessageAction(), new GiveItemsActionImpl(), new ChooseUserGroupAction()); //Register actions
+           .register(new NoneClickAction(), new SendMessageAction(), new GiveItemsActionImpl()); //Register actions
 
         YAMLMenuManager menuManager = new MenuManager(guiApi.getActionRegistration(), configFile); //create new instance of menuManager 
         //You don't have to write this if you want to use InMemoryMenuManager because this menager is default
