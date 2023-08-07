@@ -16,7 +16,7 @@ These action names are below:
 Default actions:
 * NONE - when you don't set any action this action is default (on args)
 * CLOSE_MENU - closes current inventory (on args)
-* SEND_MESSAGE - sends one message to player (require args)
+* SEND_MESSAGE - sends message(s) to player (require args)
 * GIVE_ITEMS - gives items to player, these items must be configure in 'items' section in YAML. This action must be configured in MenuManager. (no args)
 
 First type
@@ -61,17 +61,17 @@ public class SendMessageAction extends AbstractAction implements ClickAction {
     public void handleClickEvent(InventoryClickEvent event, MenuItem menuItem) {
         Player player = (Player) event.getWhoClicked();
 
-        player.sendMessage(getMessage());
+        getMessages().forEach(player::sendMessage);
 
         event.setCancelled(true);
     }
 
-    private String getMessage() {
+    private List<String> getMessages() {
         if (!hasArgs()) {
             throw new IllegalStateException("List of action arguments is empty (Action = " + getName() + " )");
         }
 
-        return ChatUtil.chatColor(getArgs().get(0));
+        return ChatUtil.chatColor(getArgs());
     }
 }
 ```
