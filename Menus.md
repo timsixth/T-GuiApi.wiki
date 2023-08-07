@@ -42,7 +42,7 @@ You can create one gui in one file or more than one gui in single file.
 
 ```yaml
 guis: #every gui file must have guis section
-  test: #gui name
+  test: #gui name, must be uniqe
     displayname: '&a&lYours chests' #display name of gui name
     size: 54 #size
     empty_slots: #set empty slot filling 
@@ -74,4 +74,11 @@ Optional<Menu> testMenuOptional = menuManager.getMenuByName("test");
 if (!testMenuOptional.ifPresent()) return;
 
 Menu testMenu = testMenuOptional.get();
+```
+## How to open menu ?
+
+```java
+Inventory inventory = menuManager.createMenu(testMenu);
+
+player.openInventory(inventory);
 ```
