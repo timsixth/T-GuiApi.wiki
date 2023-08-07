@@ -1,5 +1,6 @@
 # Welcome to the T-GuiApi wiki! 
 Simple library to create custom GUI in YAML files
+JavaDocs: https://timsixth.pl/javadocs/gui_api/2.0.0/
 
 ## Features
 * Generating GUI's from YAML files.
