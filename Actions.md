@@ -27,7 +27,7 @@ Second type
 ```
 
 ## How to create actions in code ?
-Every (simple) action must extend AbstractAction and ClickAction.<br>
+Every (simple) action must extend AbstractAction and implement ClickAction.<br>
 In constructor must be name of action, the second param is optional.
 
 ```java
