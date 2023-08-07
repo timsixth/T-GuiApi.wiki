@@ -1,6 +1,6 @@
 # Menus
-You can create menus to two different way.
-The first, you can create menu by Builder and save it in memory.
+You can create menus to two different way.<br>
+The first, you can create menu by Builder and save it in memory.<br>
 The second, you can create menu in YAML file.
 
 ## How to create menus and menu items by Builder ?
