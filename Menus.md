@@ -66,3 +66,12 @@ guis: #every gui file must have guis section
           args:
             - '&aKOKOS' #message to send
 ```
+## How to get menu by name ?
+
+```java
+Optional<Menu> testMenuOptional = menuManager.getMenuByName("test");
+
+if (!testMenuOptional.ifPresent()) return;
+
+Menu testMenu = testMenuOptional.get();
+```
