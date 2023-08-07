@@ -50,7 +50,7 @@ guis: #every gui file must have guis section
     slots: #slots section
       22: #slot number
         material: RED_WOOL #material name
-        displayname: '&cList is empty2' #item displayName
+        displayname: '&aGive diamond' #item displayName
         click_action: #click action
           type: 'GIVE_ITEMS' #name of action
           args: #args
@@ -60,7 +60,7 @@ guis: #every gui file must have guis section
               amount: 1 #amount
       21:
         material: DIAMOND
-        displayname: '&cList is empty'
+        displayname: '&cSend message'
         click_action:
           type: 'SEND_MESSAGE'
           args:
