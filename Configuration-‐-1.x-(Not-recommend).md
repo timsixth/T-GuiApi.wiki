@@ -3,6 +3,8 @@
 Gui is generating from YAML files.
 This library is using in my plugins.
 
+This version isn't supported
+
 ## Examples
 https://github.com/timsixth/T-GuiApi/tree/main/src/main/java/pl/timsixth/gui/libray/example
 <br>
