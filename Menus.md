@@ -1,4 +1,4 @@
-# Menus
+# Getting started 
 You can create menus to two different way.<br>
 The first, you can create menu by Builder and save it in memory.<br>
 The second, you can create menu in YAML file.
