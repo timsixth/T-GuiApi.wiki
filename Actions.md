@@ -25,3 +25,34 @@ Second type
        DIAMOND:
          amount: 1
 ```
+
+## How to create actions in code ?
+Every (simple) action must extend AbstractAction and ClickAction.<br>
+In constructor must be name of action, the second param is optional.
+
+```java
+public class SendMessageAction extends AbstractAction implements ClickAction {
+
+    public SendMessageAction() {
+        super("SEND_MESSAGE", ActionType.CLICK //(optional));
+    }
+
+    // executes when player click on item
+    @Override
+    public void handleClickEvent(InventoryClickEvent event, MenuItem menuItem) {
+        Player player = (Player) event.getWhoClicked();
+
+        player.sendMessage(getMessage());
+
+        event.setCancelled(true);
+    }
+
+    private String getMessage() {
+        if (!hasArgs()) {
+            throw new IllegalStateException("List of action arguments is empty (Action = " + getName() + " )");
+        }
+
+        return ChatUtil.chatColor(getArgs().get(0));
+    }
+}
+```
