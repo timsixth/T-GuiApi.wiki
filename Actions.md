@@ -7,7 +7,7 @@ The first simple action executes when player click on item in inventory.<br>
 This type has only two variables in YAML. (action_name and arguments). <br>
 
 The second action is a section action which must have extra section in YAML to work.<br>
-This type must be enabled in MenuManager before use
+This type must be enabled in MenuManager before use.
 
 First type
 ```yml
@@ -29,8 +29,15 @@ Second type
 ```
 
 ## How to create actions in code ?
-Every (simple) action must extend AbstractAction and implement ClickAction.<br>
-In constructor must be name of action, the second param is optional.
+
+### Both action types
+
+In constructor must be name of action, the second param is optional.<br>
+Every action must extend AbstractAction.
+
+### First type (Action)
+
+Every (simple) action must implement ClickAction.
 
 ```java
 public class SendMessageAction extends AbstractAction implements ClickAction {
@@ -55,6 +62,37 @@ public class SendMessageAction extends AbstractAction implements ClickAction {
         }
 
         return ChatUtil.chatColor(getArgs().get(0));
+    }
+}
+```
+
+### Second type (Section Action)
+
+Every (section) action must implement SectionAction.
+
+```java
+public class GiveItemsActionImpl extends AbstractAction implements SectionAction {
+
+    private List<ItemStack> items; //declare field, in this list every item from YAML will be loaded. 
+
+    public GiveItemsActionImpl() {
+        super("GIVE_ITEMS", ActionType.CLICK //(optional));
+    }
+
+    @Override
+    public void handleClickEvent(InventoryClickEvent event, MenuItem menuItem) {
+        Player player = (Player) event.getWhoClicked()
+        
+        for (ItemStack item : items) {
+            player.getInventory().addItem(item);
+        }
+        
+        event.setCancelled(true);
+    }
+
+    //setter to set this list in MenuManager
+    public void setItems(List<ItemStack> items) {
+        this.items = items;
     }
 }
 ```
