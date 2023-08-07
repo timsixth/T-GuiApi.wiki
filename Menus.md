@@ -34,7 +34,7 @@ private void createInMemoryGUI(AbstractMenuManager menuManager) {
         menuManager.getMenus().add(inMemory2); //add new menu to list 
     }
 ```
-# How to create menu and menu items in YAML ?
+## How to create menu and menu items in YAML ?
 
 GUI file
 <br>
