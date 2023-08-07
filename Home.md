@@ -6,7 +6,7 @@ Simple library to create custom GUI in YAML files
 * Two options of GUI storage - InMemory (Default) or InYAML
 * Process system (You can open GUI, next open another GUI, your data haven't gone , you can transfer them to next GUI. This system can be used in plugin which you need configuration in GUI for user friendly)
 
-## Getting started
+## Add dependency
 
 Maven
 ```xml
