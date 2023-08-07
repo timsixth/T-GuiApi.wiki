@@ -9,6 +9,16 @@ This type has only two variables in YAML. (action_name and arguments). <br>
 The second action is a section action which must have extra section in YAML to work.<br>
 This type must be enabled in MenuManager before use.
 
+The library offers default actions.
+
+These action names are below: 
+
+Default actions:
+* NONE - when you don't set any action this action is default (on args)
+* CLOSE_MENU - closes current inventory (on args)
+* SEND_MESSAGE - sends one message to player (require args)
+* GIVE_ITEMS - gives items to player, these items must be configure in 'items' section in YAML. This action must be configured in MenuManager. (no args)
+
 First type
 ```yml
  click_action:
