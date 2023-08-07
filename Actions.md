@@ -1,7 +1,7 @@
 # What are actions ?
 
 Action executes when player click on item in inventory.<br>
-Library has to types of action.<br>
+Library has two types of action.<br>
 The first simple action executes when player click on item in inventory.<br>
 This type has only two variables in YAML. (action_name and arguments). <br>
 The second action is a section action which must have extra section in YAML to work.
