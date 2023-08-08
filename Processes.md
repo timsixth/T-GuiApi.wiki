@@ -77,3 +77,75 @@ public class CreateUserProcess extends AbstractMainGuiProcess {
     }
 }
 ```
+
+## How to create sub process ?
+
+Every main process must extend AbstractSubGuiProcess. 
+
+If you want to use anvil input, your class must implement WriteableInput. 
+
+```java
+public class GiveNameSubProcess extends AbstractSubGuiProcess implements WriteableInput {
+
+    private final GuiApiPlugin guiApiPlugin;
+    private final String GUI_NAME = "&a&lType user name"; //gui name, it's so important to declare this without ChatColor 
+
+    public GiveNameSubProcess(GuiApiPlugin guiApiPlugin) {
+        super("GIVE_NAME"); //sub process name, must be unique within main process
+    }
+
+    @Override
+    public AnvilGUI.Builder getAnvilInput() { //create anvil input
+        return new AnvilGUI.Builder()
+                .itemLeft(new ItemStack(Material.PAPER))
+                .itemOutput(new ItemStack(Material.PAPER))
+                .title(ChatUtil.chatColor(GUI_NAME))
+                .onClick((slot, stateSnapshot) -> {
+                    if (slot != AnvilGUI.Slot.OUTPUT) {
+                        return Collections.emptyList();
+                    } else {
+                        return Arrays.asList(
+                                AnvilGUI.ResponseAction.close(),
+                                AnvilGUI.ResponseAction.run(() -> this.transformData("name", stateSnapshot.getText())), //transfer data to next process 
+                                AnvilGUI.ResponseAction.run(() -> this.setEnded(true)), //end this process, please don't forget this
+                                AnvilGUI.ResponseAction.run(() -> ProcessRunner.runSubProcess(stateSnapshot.getPlayer(), this.nextProcess()))
+                                //run next sub process, please don't forget this
+                        );
+                    }
+                })
+                .preventClose()
+                .plugin(guiApiPlugin);
+    }
+
+    @Override
+    public String getInventoryDisplayName() {
+        return GUI_NAME;
+    }
+}
+```
+
+Without WriteableInput  input.
+```java
+public class ChooseUserGroupSubProcess extends AbstractSubGuiProcess {
+
+    private final AbstractMenuManager menuManager; //inject menuManager
+
+    private final Menu menu;
+
+    public ChooseUserGroupSubProcess(AbstractMenuManager menuManager) {
+        super("CHOOSE_USER_GROUP");  //sub process name, must be unique within main process
+        this.menuManager = menuManager;
+        this.menu = menuManager.getMenuByName("chooseUserGroup").orElse(null) //init menu 
+    }
+
+    @Override
+    public String getInventoryDisplayName() {
+        return menu.getDisplayName();
+    }
+
+    @Override
+    public Inventory getInventory() {
+        return menuManager.createMenu(menu); //create inventory
+    }
+}
+```
