@@ -58,3 +58,22 @@ Main process and sub process.
    </includes>
 </filter>
 ```
+
+## How to create main process ?
+Every main process must extend AbstractMainGuiProcess 
+
+```java
+public class CreateUserProcess extends AbstractMainGuiProcess {
+
+    //use dependency injection to inject main class and other classes
+    public CreateUserProcess(AbstractMenuManager menuManager, GuiApiPlugin guiApiPlugin) {
+        super("CREATE_USER_PROCESS"); //process name, must be uniqe
+        //register sub processes, order is so important
+        //the first sub process is GiveNameSubProcess, the latest ChooseUserGroupSubProcess
+        getGuiProcesses().add(new GiveNameSubProcess(guiApiPlugin));
+        getGuiProcesses().add(new GiveSurnameSubProcess(guiApiPlugin));
+        getGuiProcesses().add(new GiveAgeSubProcess(guiApiPlugin));
+        getGuiProcesses().add(new ChooseUserGroupSubProcess(menuManager));
+    }
+}
+```
