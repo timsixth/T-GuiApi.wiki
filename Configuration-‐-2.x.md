@@ -22,3 +22,35 @@ public final class YourPlugin extends JavaPlugin {
         menuManager.load(); //loads menus from file or files
     }
 ```
+## Configuration in YAML file
+
+GUI file
+<br>
+You can create one gui in one file or more than one gui in single file.
+
+```yaml
+guis: #every gui file must have guis section
+  test: #gui name
+    displayname: '&a&lYours chests' #display name of gui name
+    size: 54 #size
+    empty_slots: #set empty slot filling 
+      material: BLACK_STAINED_GLASS_PANE #material name
+    slots: #slots section
+      22: #slot number
+        material: RED_WOOL #material name
+        displayname: '&cList is empty2' #item displayName
+        click_action: #click actiom
+          type: 'GIVE_ITEMS' #name of action
+          args: #args
+            - ''
+          items: #items to give 
+            DIAMOND: #material name 
+              amount: 1 #amount
+      21:
+        material: DIAMOND
+        displayname: '&cList is empty'
+        click_action:
+          type: 'SEND_MESSAGE'
+          args:
+            - '&aKOKOS' #message to send
+```
