@@ -77,7 +77,7 @@ public class CreateUserProcess extends AbstractMainGuiProcess {
     }
 }
 ```
-## Main process methods ?
+## Main process methods
 ```java
 runProcess(player, mainGuiProcess) //runs new main process
 runSubProcess(player, subGuiProcess) //runs new sub process
