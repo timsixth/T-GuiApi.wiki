@@ -6,6 +6,8 @@ AnvilGUI: https://github.com/WesJD/AnvilGUI
 
 Library has to types of process.
 
+Every sub process is one GUI to player.
+
 Main process and sub process.
 
 * Main process has list of sub process, one player can use one main process. Sub-processes runs one by one to the latest sub process.
