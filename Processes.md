@@ -4,6 +4,14 @@ Process system (You can open GUI, next open another GUI, your data haven't gone 
 
 AnvilGUI: https://github.com/WesJD/AnvilGUI
 
+Library has to types of process.
+
+Main process and sub process.
+
+* Main process has list of sub process, one player can use one main process. Sub-processes runs one by one to the latest sub process.
+
+* Sub process has methods to transfer data between other sub processes. 
+
 ## Add dependency
 ```xml
 <dependency>
