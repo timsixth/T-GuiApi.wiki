@@ -25,3 +25,23 @@ public class MenuManager extends YAMLMenuManager {
 }
 
 ```
+
+## How to setup section actions?
+Override two methods 'enableSectionActions' and 'addSectionActions'
+
+```java
+@Override
+    public boolean enableSectionActions() {
+        return true; //false to disable, section actions are disabled by default 
+    }
+
+    @Override
+    protected void addSectionActions(ConfigurationSection slotSection, MenuItem menuItem, ClickAction action) {
+        ConfigurationSection clickActionSection = slotSection.getConfigurationSection("click_action"); //get action section from YAML
+
+        if (action instanceof GiveItemsAction) { //checks instance of action
+            ClickAction giveItemsClickAction = setItemsToGive(clickActionSection);
+            menuItem.setAction(giveItemsClickAction); //set this action
+        }
+    }
+```
