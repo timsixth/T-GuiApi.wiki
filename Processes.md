@@ -124,7 +124,7 @@ public class GiveNameSubProcess extends AbstractSubGuiProcess implements Writeab
 }
 ```
 
-Without WriteableInput  input.
+Without WriteableInput.
 ```java
 public class ChooseUserGroupSubProcess extends AbstractSubGuiProcess {
 
