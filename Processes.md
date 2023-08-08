@@ -59,6 +59,16 @@ Main process and sub process.
 </filter>
 ```
 
+## Process methods
+```java
+String getName(); //Gets process name
+boolean isCanceled(); //Checks that process is canceled
+boolean isEnded(); //Checks that process is ended
+boolean isStarted(); //Checks that process is started
+void setCanceled(boolean canceled); //Sets new value of canceled
+void setEnded(boolean ended); //Sets new value of ended
+void setStarted(boolean started); //Sets new value of started
+```
 ## How to create main process ?
 Every main process must extend AbstractMainGuiProcess 
 
@@ -154,4 +164,16 @@ public class ChooseUserGroupSubProcess extends AbstractSubGuiProcess {
         return menuManager.createMenu(menu); //create inventory
     }
 }
+```
+## Sub process methods
+```java
+SubGuiProcess nextProcess(); //gets next process
+SubGuiProcess previousProcess(); //gets previous process
+Map<String, Object> transformedData(); //Gets transformed data from previous process
+Object getDatum(String key); //Gets datum by key
+void transformData(String key, Object value); //Transforms datum to next process
+Inventory getInventory(); //Gets inventory to open.
+void setPreviousProcess(SubGuiProcess nextProcess); //Sets next process
+void setNextProcess(SubGuiProcess previousProcess); //Sets previousprocess
+String getInventoryDisplayName(); //Gets inventory display name
 ```
