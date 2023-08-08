@@ -78,11 +78,12 @@ public class CreateUserProcess extends AbstractMainGuiProcess {
 }
 ```
 ## Main process methods ?
+```java
 runProcess(player, mainGuiProcess) //runs new main process
 runSubProcess(player, subGuiProcess) //runs new sub process
 endProcess(player, mainGuiProcess) //ends main process
 MainGuiProcess getCurrentUserProcess(player) // Gets current player process
-
+```
 ## How to create sub process ?
 
 Every main process must extend AbstractSubGuiProcess. 
