@@ -18,7 +18,8 @@ Default actions:
 * CLOSE_MENU - closes current inventory (on args)
 * SEND_MESSAGE - sends message(s) to player (require args)
 * GIVE_ITEMS - gives items to player, these items must be configure in 'items' section in YAML. This action must be configured in MenuManager. (no args)
-
+* NEXT_PAGE - sets the next page in the paginated menu (no args)
+* PREVIOUS_ACTION - sets the previous page in the paginated menu (no args)
 First type
 ```yml
  click_action:
