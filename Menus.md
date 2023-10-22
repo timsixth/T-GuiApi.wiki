@@ -96,6 +96,11 @@ paginatedMenu.useDefaultStaticItems(); // you can use default static items (Ther
 menuManager.getPaginatedMenus().add(paginatedMenu); //register paginated menu in paginated menus list
 ```
 
+## How to add custom static items?
+```java
+paginatedMenu.getStaticItems().add(new MenuItem(...));
+```
+
 ## Which one model can be added to paginated menu data?
 Every model must implement Generable interface
 ```java
