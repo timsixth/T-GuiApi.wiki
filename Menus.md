@@ -34,7 +34,7 @@ private void createInMemoryGUI(AbstractMenuManager menuManager) {
         menuManager.getMenus().add(inMemory2); //add new menu to list 
     }
 ```
-## How to create menu and menu items in YAML ?
+## How to create menu and menu items in YAML?
 
 GUI file
 <br>
@@ -66,7 +66,7 @@ guis: #every gui file must have guis section
           args:
             - '&aKOKOS' #message to send
 ```
-## How to get menu by name ?
+## How to get the menu by name?
 
 ```java
 Optional<Menu> testMenuOptional = menuManager.getMenuByName("test");
@@ -75,10 +75,41 @@ if (!testMenuOptional.ifPresent()) return;
 
 Menu testMenu = testMenuOptional.get();
 ```
-## How to open menu ?
+## How to open menu?
 
 ```java
 Inventory inventory = menuManager.createMenu(testMenu);
 
 player.openInventory(inventory);
+```
+## How to create a paginated menu?
+
+```java
+PaginatedMenu paginatedMenu = new PaginatedMenu(27, "paginatedMenu", "pages"); 
+
+//users - get your users list from DB or something else 
+
+paginatedMenu.setData(users); //set your list of data
+paginatedMenu.setItemsPerPage(10); //set items per page
+paginatedMenu.useDefaultStaticItems(); // you can use default static items (There are two arrows, the first one sets the next page, the second the previous page)
+
+menuManager.getPaginatedMenus().add(paginatedMenu); //register paginated menu in paginated menus list
+```
+
+## Which one model can be added to paginated menu data?
+Every model must implement Generable interface
+```java
+@Data
+public class User implements Generable {
+
+    private final String name;
+    private final String surname;
+    private final int age;
+    private final Group group;
+
+    @Override
+    public MenuItem getGeneratedItem(int slot) { //sets item's way to display
+        return new MenuItem(slot, Material.PLAYER_HEAD, name + " " + surname, Arrays.asList("Age: " + age, "Group: " + group.getColor() + group));
+    }
+}
 ```
