@@ -78,7 +78,12 @@ Menu testMenu = testMenuOptional.get();
 ## How to open menu?
 
 ```java
-Inventory inventory = menuManager.createMenu(testMenu);
+Inventory inventory = menuManager.createMenu(testMenu); //without placeholders
+
+Map<String, String> placeholders = new HashMap<>();
+placeholders.put("{username}", "test");
+
+Inventory inventory = menuManager.createMenu(testMenu, placeholders); //with placeholders
 
 player.openInventory(inventory);
 ```
