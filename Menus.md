@@ -123,3 +123,14 @@ public class User implements Generable {
     }
 }
 ```
+## How to open a paginated menu?
+```java
+Optional<Inventory> inventoryOptional = menuManager.createPaginatedMenu(paginatedMenu); //opens menu with the same data for everyone
+
+Optional<Inventory> inventoryOptional1 = menuManager.createPaginatedMenu(player, paginatedMenu); //opens menu with data for only one player
+
+if (!inventoryOptional.isPresent(()) return;
+
+player.openInventory(inventoryOptional.get());
+
+```
