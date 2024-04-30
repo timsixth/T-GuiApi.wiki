@@ -16,9 +16,6 @@ public final class YourPlugin extends JavaPlugin {
 
         guiApi.setMenuManager(menuManager); //sets menuManager
 
-        guiApi.getModuleManager().registerModule(new ProcessesModule(this)); //register processes module, if you want to use this module 
-        //More information in Processes section 
-
         guiApi.registerMenuListener(); //register inventory click listener form GUIApi
 
         menuManager.load(); //loads menus from file or files
