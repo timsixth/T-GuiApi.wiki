@@ -21,6 +21,8 @@ private void createInMemoryGUI(AbstractMenuManager menuManager) {
                 .lore(Arrays.asList(...)) //set lore (optional)
                 .enchantments(Map.of(Enchantment => Level)) //set enchants (optional)
                 .price(120) //set price, thanks to you can create shop in YAML (optional) 
+                .itemFlags(Arrays.asList(ItemFlag.HIDE_ENCHANTS)) //sets item flags (optional)
+                .textures("your_texture") //sets textures, the material must be PLAYER_HEAD, you can get textures from: https://freshcoal.com/maincollection
                 .build()); //and build
 
         Menu inMemory2 = Menu.builder() //use Builder to create Menu
@@ -61,6 +63,18 @@ guis: #every gui file must have guis section
       21:
         material: DIAMOND
         displayname: '&cSend message'
+        itemFlags:
+          - HIDE_ENCHANTS
+        click_action:
+          type: 'SEND_MESSAGE'
+          args:
+            - '&aKOKOS' #message to send
+      22:
+        material: PLAYER_HEAD
+        displayname: '&ccustom head'
+        textures: 'your_texture'
+        itemFlags:
+          - HIDE_ENCHANTS
         click_action:
           type: 'SEND_MESSAGE'
           args:
