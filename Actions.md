@@ -54,7 +54,7 @@ Every (simple) action must implement ClickAction.
 public class SendMessageAction extends AbstractAction implements ClickAction {
 
     public SendMessageAction() {
-        super("SEND_MESSAGE", ActionType.CLICK //(optional));
+        super("SEND_MESSAGE");
     }
 
     // executes when player click on item
@@ -87,7 +87,7 @@ public class GiveItemsActionImpl extends AbstractAction implements SectionAction
     private List<ItemStack> items; //declare field, in this list every item from YAML will be loaded. 
 
     public GiveItemsActionImpl() {
-        super("GIVE_ITEMS", ActionType.CLICK //(optional));
+        super("GIVE_ITEMS");
     }
 
     @Override
