@@ -175,5 +175,4 @@ void transformData(String key, Object value); //Transforms datum to next process
 Inventory getInventory(); //Gets inventory to open.
 void setPreviousProcess(SubGuiProcess nextProcess); //Sets next process
 void setNextProcess(SubGuiProcess previousProcess); //Sets previousprocess
-String getInventoryDisplayName(); //Gets inventory display name
 ```
