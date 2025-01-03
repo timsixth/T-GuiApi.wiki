@@ -52,7 +52,7 @@ Every action must extend AbstractAction.
 Every (simple) action must implement ClickAction.
 
 ```java
-public class SendMessageAction extends AbstractAction implements ClickAction {
+public class SendMessageAction extends AbstractClickAction {
 
     public SendMessageAction() {
         super("SEND_MESSAGE");
